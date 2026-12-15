@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,24 +22,37 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
+# Render sets RENDER=true (and RENDER_EXTERNAL_HOSTNAME, e.g.
+# sacco-web-app.onrender.com) on every build and deploy. Locally neither exists.
+RENDER_HOST = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+ON_RENDER = bool(os.environ.get('RENDER') or RENDER_HOST)
+
 # SECURITY WARNING: keep the secret key used in production secret!
-# The default key is only for running on your own computer.
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'django-insecure-2y+!ivd-1b&=^^i&c+#2n$qj-tzlp8mm&b$n%r838-^bn1+e1s',
-)
+# Local development falls back to a throwaway key that is public in this
+# repository. On Render that fallback is refused: SECRET_KEY must be set in the
+# service's environment, otherwise the build or start fails loudly instead of
+# silently signing sessions with a publicly known key.
+_DEV_SECRET_KEY = 'django-insecure-2y+!ivd-1b&=^^i&c+#2n$qj-tzlp8mm&b$n%r838-^bn1+e1s'
+SECRET_KEY = os.environ.get('SECRET_KEY') or None
+if SECRET_KEY is None:
+    if ON_RENDER:
+        raise ImproperlyConfigured(
+            'SECRET_KEY must be set in the environment when running on Render.'
+        )
+    SECRET_KEY = _DEV_SECRET_KEY
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# DEBUG is on unless the environment says DEBUG=0 (Render sets it to 0).
-DEBUG = os.environ.get('DEBUG', '1') == '1'
+# Locally DEBUG is on unless DEBUG=0. On Render it is always off, whatever the
+# DEBUG variable says.
+DEBUG = False if ON_RENDER else os.environ.get('DEBUG', '1') == '1'
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
-# Render sets RENDER_EXTERNAL_HOSTNAME automatically, e.g. sacco-web-app.onrender.com
-RENDER_HOST = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if RENDER_HOST:
     ALLOWED_HOSTS.append(RENDER_HOST)
     CSRF_TRUSTED_ORIGINS = [f'https://{RENDER_HOST}']
+
+if ON_RENDER:
     # Render terminates HTTPS in front of the app and forwards this header.
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True

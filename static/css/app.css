@@ -904,6 +904,13 @@ textarea {
   user-select: all;
 }
 
+.test-credentials-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .auth-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;

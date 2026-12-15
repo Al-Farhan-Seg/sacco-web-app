@@ -355,3 +355,12 @@ sandbox/
 
 # Personal deployment notes, never committed
 render-deployment.md
+
+# Local AI-assistant working files
+.claude/
+CLAUDE.md
+
+# SQLite side files (the committed db.sqlite3 itself is intentional)
+db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm

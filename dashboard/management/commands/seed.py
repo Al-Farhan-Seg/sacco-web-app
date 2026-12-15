@@ -14,7 +14,7 @@ from staff.models import Staff
 from withdrawals.models import Withdrawal
 
 ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD = "sacco-demo-2026"
+ADMIN_PASSWORD = "admin123"
 
 MEMBER_COUNT = 60
 STAFF_COUNT = 8

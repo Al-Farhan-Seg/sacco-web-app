@@ -122,11 +122,11 @@ alter table withdraw drop column account_id;
 
 -- INSERT DATA INTO MEMBER (Parent Table - 5 records)
 INSERT INTO MEMBER (First_name, Last_name, Contact, Address, Email, Gender) VALUES
-('MAHAD','BUGEMBE','0700000001','Kampala','mahad@gmail.com','M'),
-('Sarah','Nam','0700000002','Entebbe','sarah@gmail.com','F'),
-('Najib','Lwanga','0700000003','Jinja','najib@gmail.com','M'),
-('FARHAN','SEGUJJA','0700000004','Mukono','farhan@gmail.com','M'),
-('David','Okello','0700000005','Gulu','david@gmail.com','M');
+('Leonard','Ntege','0700000001','Kampala','leonard.ntege@example.com','M'),
+('Sarah','Nam','0700000002','Entebbe','sarah.nam@example.com','F'),
+('Yusuf','Namugga','0700000003','Jinja','yusuf.namugga@example.com','M'),
+('Abraham','Nassuna','0700000004','Mukono','abraham.nassuna@example.com','M'),
+('David','Okello','0700000005','Gulu','david.okello@example.com','M');
 
 -- INSERT DATA INTO STAFF (Parent Table - 5 records)
 INSERT INTO STAFF (Staff_id, First_name, Last_name, Contact, position, Role, Gender) VALUES

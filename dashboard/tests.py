@@ -340,8 +340,8 @@ class SeedCommandTests(TestCase):
         output = run_seed()
         user = User.objects.get(username="admin")
         self.assertTrue(user.is_staff and user.is_superuser)
-        self.assertTrue(self.client.login(username="admin", password="sacco-demo-2026"))
-        self.assertIn("sacco-demo-2026", output)
+        self.assertTrue(self.client.login(username="admin", password="admin123"))
+        self.assertIn("admin123", output)
 
     def test_seed_leaves_existing_admin_password_untouched(self):
         User.objects.create_superuser("admin", password="my-own-secret")
