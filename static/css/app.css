@@ -861,22 +861,47 @@ textarea {
 }
 
 .test-credentials {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
   padding: 12px 14px;
-  border: 1px dashed var(--muted);
+  border: 1px dashed var(--line-strong);
   border-radius: var(--radius-control);
-  font-size: 0.9rem;
+  background: color-mix(in srgb, var(--palladian) 60%, var(--card));
+}
+
+.test-credentials-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
 }
 
-.test-credentials strong {
-  color: inherit;
+.test-credentials dl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
 }
 
-.test-credentials code {
-  font-weight: 600;
+.test-credentials dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.test-credentials dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.test-credentials dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--abyssal);
+  font-feature-settings: "tnum";
+  overflow-wrap: anywhere;
+  text-align: right;
+  user-select: all;
 }
 
 .auth-switch {
