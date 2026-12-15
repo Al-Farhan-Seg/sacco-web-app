@@ -860,6 +860,25 @@ textarea {
   margin: 0;
 }
 
+.test-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius-control);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.test-credentials strong {
+  color: inherit;
+}
+
+.test-credentials code {
+  font-weight: 600;
+}
+
 .auth-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
